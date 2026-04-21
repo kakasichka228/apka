@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крок | Твій цифровий штурман</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        primary: '#00E5FF',
+                        secondary: '#FFD600',
+                        accent: '#FF0055',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px #00E5FF, 0 0 30px rgba(0,229,255,0.3)' },
+                            '50%': { opacity: .8, boxShadow: '0 0 5px #00E5FF, 0 0 15px rgba(0,229,255,0.2)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Digital Vyšyvanka Pattern */
+        .bg-vyshyvanka {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(rgba(0, 229, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(rgba(255, 214, 0, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(0, 229, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 229, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Scroll Reveal Animations (Framer Motion Alternative) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Neon Text Glow */
+        .text-glow-primary {
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 229, 255, 0.6); }
+    </style>
+</head>
+<body class="bg-vyshyvanka text-white font-sans antialiased overflow-x-hidden min-h-screen flex flex-col relative">
+
+    <header class="fixed top-0 w-full z-50 glass-panel border-b-0 border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(0,229,255,0.4)]">
+                    <i data-lucide="compass" class="text-dark w-6 h-6"></i>
+                </div>
+                <span class="font-black text-2xl tracking-wider text-glow-primary">КРОК</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-4 glass-panel px-4 py-2 rounded-full font-mono text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+                    </span>
+                    <span class="text-gray-300">Система: <span class="text-secondary font-bold">Стабільно</span></span>
+                </div>
+                <span class="text-gray-600">|</span>
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                    <span class="text-gray-300">Повітряний простір: <span class="text-primary font-bold">Чисто</span></span>
+                </div>
+            </div>
+
+            <button class="md:hidden text-white"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-8 reveal z-10">
+                <div class="inline-block glass-panel px-4 py-1.5 rounded-full font-mono text-xs text-primary border-primary/30 uppercase tracking-widest mb-2">
+                    Версія 4.2.0 • Build 2026
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+                    Твій цифровий штурман у <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500 text-glow-primary">2026 році</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 font-medium max-w-xl leading-relaxed">
+                    Все, що важливо для українця сьогодні: від виплат 2000 грн до посівного календаря та футбольних трансляцій — в одному застосунку.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 pt-4">
+                    <a href="#" class="inline-flex items-center justify-center gap-3 bg-primary text-dark font-bold text-lg px-8 py-4 rounded-2xl hover:animate-pulse-glow transition-all duration-300 group">
+                        <i data-lucide="download" class="group-hover:-translate-y-1 transition-transform"></i>
+                        Завантажити APK
+                    </a>
+                    <div class="flex items-center gap-4 glass-panel px-6 py-3 rounded-2xl border-white/10 hidden sm:flex">
+                        <i data-lucide="qr-code" class="text-secondary w-8 h-8"></i>
+                        <div class="text-left">
+                            <div class="text-xs text-gray-400 font-mono">Скануй для</div>
+                            <div class="text-sm font-bold">Android & HarmonyOS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative w-full max-w-[360px] mx-auto lg:mx-0 lg:ml-auto reveal delay-200 perspective-1000">
+                <div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full"></div>
+                
+                <div class="relative glass-panel border-white/20 border-2 rounded-[2.5rem] p-3 shadow-2xl overflow-hidden bg-dark/80 backdrop-blur-xl transform rotate-y-[-5deg] rotate-x-[5deg] hover:rotate-0 transition-transform duration-700">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-b-3xl z-20"></div>
+                    
+                    <div class="relative bg-[#0A0A0A] h-[720px] rounded-[2rem] overflow-hidden flex flex-col gap-4 p-4 pt-10">
+                        
+                        <div class="flex justify-between items-center px-2 mb-2">
+                            <span class="font-bold text-lg">Привіт, Олександре!</span>
+                            <img src="https://ui-avatars.com/api/?name=О+О&background=00E5FF&color=050505" class="w-10 h-10 rounded-full" alt="User">
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-secondary relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-secondary/5 group-hover:bg-secondary/10 transition-colors"></div>
+                            <div class="flex items-start justify-between relative z-10">
+                                <div>
+                                    <p class="text-xs text-gray-400 font-mono mb-1">Державні виплати</p>
+                                    <h3 class="font-bold text-lg flex items-center gap-2">Індексація 2026</h3>
+                                    <p class="text-secondary font-mono text-xl mt-2">+2 000 ₴ <span class="text-xs text-gray-400">нараховано</span></p>
+                                </div>
+                                <div class="bg-secondary/20 p-2 rounded-lg">
+                                    <i data-lucide="wallet" class="text-secondary w-5 h-5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-900/40 to-[#0A0A0A] border border-green-500/20 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs font-mono text-green-400 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> LIVE 74'
+                                </span>
+                                <i data-lucide="tv" class="text-gray-400 w-4 h-4"></i>
+                            </div>
+                            <div class="flex justify-between items-center px-4">
+                                <div class="text-center">
+                                    <div class="w-10 h-10 rounded-full bg-orange-600/20 border border-orange-500/50 flex items-center justify-center mb-2 mx-auto text-xs">ШАХ</div>
+                                </div>
+                                <div class="font-black text-3xl font-mono">2 : 1</div>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 rounded-full bg-yellow-600/20 border border-yellow-500/50 flex items-center justify-center mb-2 mx-auto text-xs">ПОЛ</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-4 border border-primary/20">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="bg-primary/20 p-2 rounded-lg text-primary">
+                                    <i data-lucide="sprout" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold">Smart Agro РЛС</h3>
+                            </div>
+                            <div class="bg-dark rounded-xl p-3 border border-white/5">
+                                <p class="text-sm font-medium mb-1 text-primary">Час садити черемшу!</p>
+                                <div class="flex justify-between text-xs text-gray-400 font-mono">
+                                    <span>Вологість ґрунту: 68%</span>
+                                    <span class="text-green-400">Оптимально</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto glass-panel rounded-2xl py-3 px-6 flex justify-between items-center border-t border-white/10">
+                            <i data-lucide="home" class="text-primary w-6 h-6"></i>
+                            <i data-lucide="layout-grid" class="text-gray-500 w-6 h-6"></i>
+                            <i data-lucide="shield-alert" class="text-gray-500 w-6 h-6"></i>
+                            <i data-lucide="user" class="text-gray-500 w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-32">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Всеохоплюючий контроль</h2>
+                <p class="text-gray-400 font-mono">Архітектура супер-апу, що об'єднує 4 ключові сфери</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-panel glass-panel-hover rounded-3xl p-8 reveal delay-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 border border-secondary/20 text-secondary">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Економіка</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">Моніторинг виплат, державних субсидій та лімітів НБУ в один клік.</p>
+                    <div class="font-mono text-xs text-secondary bg-secondary/10 px-3 py-1 inline-block rounded-md border border-secondary/20">API Дії Інтегровано</div>
+                </div>
+
+                <div class="glass-panel glass-panel-hover rounded-3xl p-8 reveal delay-200 transition-all duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 border border-primary/20 text-primary">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Енерго-Радар</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Точні графіки відключень за вашою геолокацією та ціни на пальне в реальному часі.</p>
+                </div>
+
+                <div class="glass-panel glass-panel-hover rounded-3xl p-8 reveal delay-300 transition-all duration-300">
+                    <div class="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 border border-accent/20 text-accent">
+                        <i data-lucide="shield" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Безпека</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Прямий захищений зв'язок з ТЦК, статус черг на кордонах та IoT моніторинг тривог.</p>
+                </div>
+
+                <div class="glass-panel glass-panel-hover rounded-3xl p-8 reveal delay-400 transition-all duration-300">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 border border-purple-500/20 text-purple-400">
+                        <i data-lucide="utensils" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Дозвілля</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">MasterChef 17 без реклами, локальний спорт та персоналізований астропрогноз.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="w-full glass-panel border-y border-white/10 overflow-hidden relative z-40 bg-dark/80">
+        <div class="flex whitespace-nowrap animate-marquee py-3 font-mono text-sm items-center">
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-accent"></i> USD/UAH <span class="text-white font-bold">42.50</span> <span class="text-green-500">▼ 0.15</span></span>
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-accent"></i> EUR/UAH <span class="text-white font-bold">46.20</span> <span class="text-accent">▲ 0.05</span></span>
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="sun" class="w-4 h-4 text-secondary"></i> Магнітні бурі: <span class="text-secondary font-bold">К-індекс 4 (Помірно)</span></span>
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="radio-tower" class="w-4 h-4 text-primary"></i> Starlink: <span class="text-primary font-bold">Оптимальний сигнал</span></span>
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-accent"></i> USD/UAH <span class="text-white font-bold">42.50</span> <span class="text-green-500">▼ 0.15</span></span>
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-accent"></i> EUR/UAH <span class="text-white font-bold">46.20</span> <span class="text-accent">▲ 0.05</span></span>
+            <span class="mx-8 text-gray-400 flex items-center gap-2"><i data-lucide="sun" class="w-4 h-4 text-secondary"></i> Магнітні бурі: <span class="text-secondary font-bold">К-індекс 4 (Помірно)</span></span>
+        </div>
+    </div>
+
+    <footer class="bg-[#020202] border-t border-white/5 py-12 px-6 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <i data-lucide="compass" class="text-primary w-8 h-8"></i>
+                <div>
+                    <span class="font-black text-xl tracking-widest block">КРОК</span>
+                    <span class="text-xs text-gray-500 font-mono">© 2026. Made in Ukraine.</span>
+                </div>
+            </div>
+
+            <div class="flex gap-6 text-sm font-mono text-gray-400">
+                <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-primary transition-colors">Terms (War-time edition)</a>
+                <a href="#" class="hover:text-primary transition-colors">Support</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="glass-panel p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <i data-lucide="github" class="w-5 h-5 text-gray-300"></i>
+                </a>
+                <a href="#" class="glass-panel p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <i data-lucide="twitter" class="w-5 h-5 text-gray-300"></i>
+                </a>
+                <a href="#" class="glass-panel p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <i data-lucide="send" class="w-5 h-5 text-gray-300"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Ініціалізація іконок Lucide
+        lucide.createIcons();
+
+        // Intersection Observer для анімацій появи (аналог Framer Motion 'whileInView')
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Анімуємо лише один раз
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((element) => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
